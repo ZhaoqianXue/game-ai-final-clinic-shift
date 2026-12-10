@@ -124,6 +124,12 @@ class Renderer:
             if sim.help_active(st) and not sim.done:
                 pygame.draw.rect(self.screen, HELP, box.inflate(6, 6), 4 if pulse else 2,
                                  border_radius=8)
+                req = next(r for r in sim.active_help() if r.station == st)
+                badge = self.font.render(f"HELP {req.until_tick - sim.tick}", True,
+                                         (255, 255, 255))
+                brect = badge.get_rect(center=(box.centerx, box.bottom + 4))
+                pygame.draw.rect(self.screen, HELP, brect.inflate(10, 4), border_radius=6)
+                self.screen.blit(badge, brect)
             if ui.get("selected") == st:
                 pygame.draw.rect(self.screen, (255, 255, 255), box.inflate(12, 12), 2,
                                  border_radius=10)
@@ -133,15 +139,8 @@ class Renderer:
         for st, (desks, row) in enumerate(labels):
             cx = (desks[0][0] + desks[-1][0] + 1) * TILE // 2
             n = len(sim.queues[st])
-            label = f"{st + 1}  {config.STATIONS[st]}  ({n})"
-            help_req = next((r for r in sim.active_help() if r.station == st), None)
-            if help_req is not None and not sim.done:
-                label += f"  HELP {help_req.until_tick - sim.tick}"
-            rect = self.text(label, (cx, row * TILE + TILE // 2), self.font_b,
-                             STATION_COLORS[st], center=True)
-            if help_req is not None and not sim.done:
-                tail = self.font_b.render(f"HELP {help_req.until_tick - sim.tick}", True, HELP)
-                self.screen.blit(tail, (rect.right - tail.get_width(), rect.y))
+            self.text(f"{st + 1}  {config.STATIONS[st]}  ({n})", (cx, row * TILE + TILE // 2),
+                      self.font_b, STATION_COLORS[st], center=True)
         self.text("waiting area", (2 * TILE, 5 * TILE - 22), self.font_s, DIM, center=True)
 
     def draw_queues(self, sim, ui):

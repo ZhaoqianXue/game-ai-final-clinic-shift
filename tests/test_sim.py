@@ -175,7 +175,8 @@ def test_claim_expires_after_travel_time_plus_four(monkeypatch):
 
 
 def test_commitment_delays_a_switch_for_five_ticks():
-    sim = make_sim("full", staff_start=((4, 2), DESKS[CONS][0]))
+    # Draft weights: the long wait at Registration outweighs the walk back.
+    sim = make_sim("full-draft", staff_start=((4, 2), DESKS[CONS][0]))
     sim.toggle_hold(1)  # Ana stays at Consultation
     add_patient(sim, CHECK)
     sim.step()  # tick 0: Sam commits to Checkout
@@ -300,9 +301,11 @@ def test_scripted_player_requests_help_at_longest_unstaffed_queue():
 # ---------------------------------------------------------- utility scoring
 
 def test_utility_is_the_weighted_sum_from_the_design():
-    pol = UtilityPolicy()
     terms = {"wait": 0.5, "help": 1.0, "travel": 0.25, "dup": 1.0}
-    assert pol.score(terms) == pytest.approx(1.0 * 0.5 + 1.5 - 0.6 * 0.25 - 2.0)
+    draft = UtilityPolicy()
+    assert draft.score(terms) == pytest.approx(1.0 * 0.5 + 1.5 - 0.6 * 0.25 - 2.0)
+    tuned = UtilityPolicy(weights=config.TUNED_WEIGHTS)
+    assert tuned.score(terms) == pytest.approx(0.25 * 0.5 + 1.5 - 1.5 * 0.25 - 1.0)
 
 
 def test_travel_term_prefers_the_nearer_station():

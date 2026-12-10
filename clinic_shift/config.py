@@ -67,5 +67,7 @@ class Weights:
 # Draft weights from the design document.
 DRAFT_WEIGHTS = Weights()
 
-# Weights chosen by tune.py on the 100 training seeds (see results/tuning.csv).
-TUNED_WEIGHTS = Weights(wait=1.0, help=1.5, travel=0.6, duplicate=2.0)  # placeholder
+# Weights chosen by tune.py on the 100 training seeds (see results/tuning.csv):
+# lowest mean wait among weight sets whose travel weight does not exceed the
+# help weight. The help weight was not tuned.
+TUNED_WEIGHTS = Weights(wait=0.25, help=1.5, travel=1.5, duplicate=1.0)
