@@ -1,7 +1,8 @@
 """Playable keyboard version of Clinic Shift.
 
-Usage: python play.py [--seed N] [--mode steady|burst] [--policy full|noclaims|nocommit|fifo]
-                      [--speed TICKS_PER_SECOND] [--auto]
+Usage: python play.py [--seed N] [--mode steady|burst]
+                      [--policy full|noclaims|nocommit|full-draft|fifo]
+                      [--speed TICKS_PER_SECOND] [--auto] [--paused]
        python play.py --frames DIR [--every K]   (headless, saves PNG frames)
 """
 
@@ -29,6 +30,7 @@ def parse_args(argv=None):
     p.add_argument("--speed", type=int, default=3, help="ticks per second (default 3)")
     p.add_argument("--auto", action="store_true",
                    help="let the scripted player issue help requests")
+    p.add_argument("--paused", action="store_true", help="start paused (press Space to begin)")
     p.add_argument("--frames", metavar="DIR",
                    help="run headless with the scripted player and save PNG frames to DIR")
     p.add_argument("--every", type=int, default=10, help="with --frames, save every K ticks")
@@ -91,7 +93,7 @@ def main(argv=None):
     sim = new_sim(args, seed)
     player = ScriptedPlayer() if args.auto else None
     speed_i = min(range(len(SPEEDS)), key=lambda i: abs(SPEEDS[i] - args.speed))
-    ui = {"selected": 0, "cursor": 0, "paused": False, "auto": args.auto,
+    ui = {"selected": 0, "cursor": 0, "paused": args.paused, "auto": args.auto,
           "speed": SPEEDS[speed_i], "flash": "", "flash_until": 0.0}
     acc = 0.0
 
