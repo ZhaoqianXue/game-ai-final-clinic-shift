@@ -115,6 +115,7 @@ class Simulation:
         self.events = []
         self.stats = {
             "plans": 0,
+            "moves": 0,
             "duplicates": 0,
             "blocked_ticks": 0,
             "switches": 0,
@@ -449,6 +450,12 @@ class Simulation:
             s.state = CHOOSING
 
     def _move(self, s):
+        start = s.pos
+        self._step_toward(s)
+        if s.pos != start:
+            self.stats["moves"] += 1
+
+    def _step_toward(self, s):
         if not s.path:
             s.path = find_path(s.pos, s.plan.desk) or []
             if not s.path:
@@ -568,6 +575,7 @@ class Simulation:
             "p95_wait": percentile(waits, 95),
             "duplicate_claims": self.stats["duplicates"],
             "blocked_ticks": self.stats["blocked_ticks"],
+            "walk_ticks": self.stats["moves"],
             "help_requests": len(self.help_requests),
             "help_answered": len(delays),
             "help_unanswered": len(unanswered),

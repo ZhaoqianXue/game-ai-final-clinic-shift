@@ -8,35 +8,35 @@ Utility weights (wait, help, travel, duplicate): tuned 0.25, 1.5, 1.5, 1.0 for t
 
 ### Steady arrivals (mean 31.9 patients per shift)
 
-| Policy | Completed visits | Mean wait (ticks) | P95 wait (ticks) | Duplicate claims | Blocked move ticks | Help answered | Help response delay (ticks) | Plan changes |
-|---|---|---|---|---|---|---|---|---|
-| FIFO baseline | 19.4 ± 2.4 | 61.5 ± 26.0 | 104.4 ± 45.1 | 0.0 ± 0.0 | 3.9 ± 2.4 | 9.4 of 9.8 | 5.8 ± 1.9 | 0.0 ± 0.0 |
-| Full policy | 24.3 ± 2.8 | 42.6 ± 20.7 | 77.2 ± 38.0 | 0.0 ± 0.0 | 1.9 ± 1.3 | 6.2 of 6.2 | 3.6 ± 0.9 | 3.4 ± 2.3 |
-| No-claims ablation | 23.0 ± 2.7 | 45.5 ± 21.6 | 80.3 ± 38.2 | 9.6 ± 4.8 | 2.6 ± 1.8 | 8.8 of 8.8 | 3.6 ± 0.8 | 11.9 ± 4.4 |
+| Policy | Completed visits | Mean wait (ticks) | P95 wait (ticks) | Duplicate claims | Blocked move ticks | Walking ticks | Help answered | Help response delay (ticks) | Plan changes |
+|---|---|---|---|---|---|---|---|---|---|
+| FIFO baseline | 19.4 ± 2.4 | 61.5 ± 26.0 | 104.4 ± 45.1 | 0.0 ± 0.0 | 3.9 ± 2.4 | 239.0 ± 20.8 | 9.4 of 9.8 | 5.8 ± 1.9 | 0.0 ± 0.0 |
+| Full policy | 24.3 ± 2.8 | 42.6 ± 20.7 | 77.2 ± 38.0 | 0.0 ± 0.0 | 1.9 ± 1.3 | 193.6 ± 21.8 | 6.2 of 6.2 | 3.6 ± 0.9 | 3.4 ± 2.3 |
+| No-claims ablation | 23.0 ± 2.7 | 45.5 ± 21.6 | 80.3 ± 38.2 | 9.6 ± 4.8 | 2.6 ± 1.8 | 214.8 ± 17.9 | 8.8 of 8.8 | 3.6 ± 0.8 | 11.9 ± 4.4 |
 
 ### Burst arrivals (mean 37.6 patients per shift)
 
-| Policy | Completed visits | Mean wait (ticks) | P95 wait (ticks) | Duplicate claims | Blocked move ticks | Help answered | Help response delay (ticks) | Plan changes |
-|---|---|---|---|---|---|---|---|---|
-| FIFO baseline | 17.7 ± 2.6 | 77.1 ± 25.1 | 134.3 ± 40.4 | 0.0 ± 0.0 | 3.0 ± 1.9 | 9.9 of 10.7 | 6.7 ± 1.6 | 0.0 ± 0.0 |
-| Full policy | 23.9 ± 2.3 | 58.9 ± 19.8 | 105.8 ± 31.3 | 0.0 ± 0.0 | 2.0 ± 1.4 | 8.4 of 8.4 | 4.0 ± 0.5 | 3.7 ± 1.9 |
-| No-claims ablation | 22.9 ± 2.1 | 61.5 ± 22.1 | 112.2 ± 37.0 | 7.4 ± 4.4 | 2.8 ± 1.6 | 9.9 of 9.9 | 3.9 ± 0.6 | 9.9 ± 3.8 |
+| Policy | Completed visits | Mean wait (ticks) | P95 wait (ticks) | Duplicate claims | Blocked move ticks | Walking ticks | Help answered | Help response delay (ticks) | Plan changes |
+|---|---|---|---|---|---|---|---|---|---|
+| FIFO baseline | 17.7 ± 2.6 | 77.1 ± 25.1 | 134.3 ± 40.4 | 0.0 ± 0.0 | 3.0 ± 1.9 | 237.8 ± 20.6 | 9.9 of 10.7 | 6.7 ± 1.6 | 0.0 ± 0.0 |
+| Full policy | 23.9 ± 2.3 | 58.9 ± 19.8 | 105.8 ± 31.3 | 0.0 ± 0.0 | 2.0 ± 1.4 | 188.8 ± 18.6 | 8.4 of 8.4 | 4.0 ± 0.5 | 3.7 ± 1.9 |
+| No-claims ablation | 22.9 ± 2.1 | 61.5 ± 22.1 | 112.2 ± 37.0 | 7.4 ± 4.4 | 2.8 ± 1.6 | 206.0 ± 15.0 | 9.9 of 9.9 | 3.9 ± 0.6 | 9.9 ± 3.8 |
 
 ## Supplementary checks
 
 ### Steady arrivals (mean 31.9 patients per shift)
 
-| Policy | Completed visits | Mean wait (ticks) | P95 wait (ticks) | Duplicate claims | Blocked move ticks | Help answered | Help response delay (ticks) | Plan changes |
-|---|---|---|---|---|---|---|---|---|
-| No commitment (supplementary) | 23.6 ± 2.9 | 43.4 ± 20.2 | 79.1 ± 35.4 | 0.0 ± 0.0 | 2.6 ± 2.2 | 7.5 of 7.7 | 3.8 ± 1.2 | 9.6 ± 3.7 |
-| Full policy, draft weights (supplementary) | 20.9 ± 2.6 | 53.9 ± 26.4 | 92.1 ± 45.0 | 0.0 ± 0.0 | 3.1 ± 2.2 | 8.4 of 8.6 | 3.5 ± 1.0 | 6.9 ± 4.7 |
+| Policy | Completed visits | Mean wait (ticks) | P95 wait (ticks) | Duplicate claims | Blocked move ticks | Walking ticks | Help answered | Help response delay (ticks) | Plan changes |
+|---|---|---|---|---|---|---|---|---|---|
+| No commitment (supplementary) | 23.6 ± 2.9 | 43.4 ± 20.2 | 79.1 ± 35.4 | 0.0 ± 0.0 | 2.6 ± 2.2 | 194.2 ± 22.1 | 7.5 of 7.7 | 3.8 ± 1.2 | 9.6 ± 3.7 |
+| Full policy, draft weights (supplementary) | 20.9 ± 2.6 | 53.9 ± 26.4 | 92.1 ± 45.0 | 0.0 ± 0.0 | 3.1 ± 2.2 | 225.4 ± 27.7 | 8.4 of 8.6 | 3.5 ± 1.0 | 6.9 ± 4.7 |
 
 ### Burst arrivals (mean 37.6 patients per shift)
 
-| Policy | Completed visits | Mean wait (ticks) | P95 wait (ticks) | Duplicate claims | Blocked move ticks | Help answered | Help response delay (ticks) | Plan changes |
-|---|---|---|---|---|---|---|---|---|
-| No commitment (supplementary) | 23.6 ± 3.2 | 59.9 ± 21.5 | 110.4 ± 35.7 | 0.0 ± 0.0 | 2.8 ± 1.8 | 9.2 of 9.2 | 4.2 ± 0.8 | 8.3 ± 4.1 |
-| Full policy, draft weights (supplementary) | 20.1 ± 3.1 | 72.6 ± 27.8 | 124.9 ± 42.8 | 0.0 ± 0.0 | 3.5 ± 2.0 | 9.8 of 9.8 | 3.8 ± 0.8 | 8.3 ± 4.3 |
+| Policy | Completed visits | Mean wait (ticks) | P95 wait (ticks) | Duplicate claims | Blocked move ticks | Walking ticks | Help answered | Help response delay (ticks) | Plan changes |
+|---|---|---|---|---|---|---|---|---|---|
+| No commitment (supplementary) | 23.6 ± 3.2 | 59.9 ± 21.5 | 110.4 ± 35.7 | 0.0 ± 0.0 | 2.8 ± 1.8 | 182.4 ± 18.8 | 9.2 of 9.2 | 4.2 ± 0.8 | 8.3 ± 4.1 |
+| Full policy, draft weights (supplementary) | 20.1 ± 3.1 | 72.6 ± 27.8 | 124.9 ± 42.8 | 0.0 ± 0.0 | 3.5 ± 2.0 | 230.9 ± 26.9 | 9.8 of 9.8 | 3.8 ± 0.8 | 8.3 ± 4.3 |
 
 ## Paired seed comparison
 
@@ -55,6 +55,7 @@ Seeds (out of 20) where the first policy did better, the same, or worse.
 - Mean and P95 wait: ticks each patient spent waiting in any queue, over every patient who arrived. Patients still in the clinic at the end count with the wait they had so far.
 - Duplicate claims: plan starts where more staff were heading to a station than patients were waiting there.
 - Blocked move ticks: ticks a staff member wanted to step but the other staff member was in the way and no detour was free.
+- Walking ticks: steps taken by both staff members together (out of 600 staff-ticks per shift).
 - Help response delay: ticks from a help request until a staff member stood at that station (0 if one was already there), averaged over answered requests, then over runs that had at least one answered request.
 - Help answered: requests where a staff member arrived within the 20-tick window.
 - Plan changes: plans dropped because the work vanished plus plans switched for a better-scoring station.

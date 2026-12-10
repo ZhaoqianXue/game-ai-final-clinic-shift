@@ -39,6 +39,7 @@ METRICS = (
     ("p95_wait", "P95 wait (ticks)"),
     ("duplicate_claims", "Duplicate claims"),
     ("blocked_ticks", "Blocked move ticks"),
+    ("walk_ticks", "Walking ticks"),
     ("help_requests", "Help requests"),
     ("help_answered", "Help answered"),
     ("help_unanswered", "Help unanswered"),
@@ -48,7 +49,7 @@ METRICS = (
 )
 
 TABLE_COLUMNS = ("completed", "mean_wait", "p95_wait", "duplicate_claims", "blocked_ticks",
-                 "mean_help_delay", "help_answered", "plan_changes")
+                 "walk_ticks", "mean_help_delay", "help_answered", "plan_changes")
 
 
 def run_all(policies, seeds=config.HELD_OUT_SEEDS):
@@ -159,6 +160,8 @@ def markdown(rows, summary, policies_main, policies_extra, seeds):
               "patients were waiting there.",
               "- Blocked move ticks: ticks a staff member wanted to step but the other staff member "
               "was in the way and no detour was free.",
+              "- Walking ticks: steps taken by both staff members together (out of 600 staff-ticks "
+              "per shift).",
               "- Help response delay: ticks from a help request until a staff member stood at that "
               "station (0 if one was already there), averaged over answered requests, then over "
               "runs that had at least one answered request.",
