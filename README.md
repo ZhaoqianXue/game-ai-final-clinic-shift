@@ -156,6 +156,18 @@ What the numbers show:
 
 The classmate playtest and the 1 to 5 rating planned in the draft have not been collected. See docs/final-design-notes.md.
 
+## Reflection
+
+The design draft set one test above the others. A player watching the floor should be able to say why a staff member changed jobs, and if the player has to guess, the agents have failed even when the waiting times look good. This project has not yet passed or failed that test. The classmate playtest was not run, so the intent tags, reason lines and acknowledgments are on screen but have not been tried by other players. The evaluation measures how the staff behave, not whether a person can read them. With more time, the playtest would come before any further work on the policy.
+
+The evaluation did answer the two coordination questions from the draft. Claims stop both staff from running to the same patient: the no-claims ablation started 9.6 duplicate trips per steady shift and the full policy none. Their effect on waiting time was small and uneven, though, with the full policy ahead on only 15 of 20 steady seeds and 13 of 20 burst seeds. What claims mostly buy is fewer wasted walks and about a third as many plan changes, which helps readability more than throughput. The draft also listed the 5-tick commitment as a possible cost to waiting time. It was not one. Mean wait was 42.6 ticks with it and 43.4 without in steady mode, and taking it away raised plan changes from 3.4 to 9.6 per shift. Here, stable behavior came almost free.
+
+The draft's arrival rate was wrong, and arithmetic on paper would have caught it before any code ran. One patient every 6 ticks asks two staff for about 2.17 staff-ticks of work per tick when they can give at most 2, before anyone walks. Slowing arrivals to one every 10 ticks made the policy comparison meaningful. The clinic is still overloaded: the best policy finishes about 24 of the 32 to 38 patients who arrive in a shift. That keeps pressure on the player, but it also makes every policy's waiting times look long.
+
+Weight tuning showed how a single objective can trade away the part of the agent the player touches. Tuned only for mean waiting time, the best weight set answered help requests more slowly, 4.26 ticks against 3.41 on the training seeds. The tuning rule therefore caps the travel weight at the help weight, so a help request can always outweigh a walk across the map, and accepts a slightly higher training wait (47.4 against 45.5 ticks). The chosen wait weight sits at the bottom of the grid that was searched, so a finer search could still move it.
+
+Using an AI coding assistant put most of the weight on the design document. Wherever the draft left a detail open, such as how the wait term is normalized, when a walking staff member re-plans or what a hold does to a staff member in mid-walk, the implementation had to pick an answer. Those picks are listed in docs/final-design-notes.md. A more precise draft would have left fewer of them to the assistant, and reading that list was the quickest way to find where the design was still vague.
+
 ## AI-use disclosure
 
 The code, tests, evaluation and tuning scripts, and the documentation in this repository (README.md, docs/final-design-notes.md and docs/demo-script.md) were written by Claude (Anthropic), used as a coding assistant, from the design document draft in docs/design.txt. Claude also made the implementation choices listed in docs/final-design-notes.md, ran the tuning and evaluation scripts, and copied their output into the documents without changes. The design document draft was itself drafted with Claude, as its own disclosure states.
