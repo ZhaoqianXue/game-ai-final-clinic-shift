@@ -14,7 +14,10 @@ def test_evaluation_writes_csv_and_markdown(tmp_path, capsys):
         rows = list(csv.DictReader(f))
     assert len(rows) == 3 * 2 * 2  # policies x modes x seeds
     assert {r["policy"] for r in rows} == {"fifo", "full", "noclaims"}
-    md = (tmp_path / "results.md").read_text()
+    raw = (tmp_path / "results.md").read_bytes()
+    assert b"\r\n" not in raw  # same line endings on every OS
+    md = raw.decode("utf-8")  # same encoding on every OS, whatever the locale
+    assert "±" in md
     assert "Full policy" in md and "No-claims ablation" in md and "FIFO baseline" in md
 
 

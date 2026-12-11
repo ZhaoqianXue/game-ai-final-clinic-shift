@@ -196,7 +196,9 @@ def main(argv=None):
     write_csv(os.path.join(args.out, "runs.csv"), rows)
     write_csv(os.path.join(args.out, "summary.csv"), summary)
     md = markdown(rows, summary, MAIN_POLICIES, extra, seeds)
-    with open(os.path.join(args.out, "results.md"), "w") as f:
+    # UTF-8 with LF line endings on every OS (the tables contain "±"), so a
+    # rerun on Windows gives the same bytes as the committed results.md.
+    with open(os.path.join(args.out, "results.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write(md)
     print(md)
     print(f"wrote {args.out}/runs.csv, {args.out}/summary.csv, {args.out}/results.md")
