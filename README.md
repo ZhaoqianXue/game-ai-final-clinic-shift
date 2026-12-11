@@ -1,5 +1,7 @@
 # Clinic Shift
 
+[![Tests](https://github.com/ZhaoqianXue/game-ai-final-clinic-shift/actions/workflows/tests.yml/badge.svg)](https://github.com/ZhaoqianXue/game-ai-final-clinic-shift/actions/workflows/tests.yml)
+
 Clinic Shift is a small care-coordination game made for the GAME 426/526 (Game AI) final project at the University of Arizona. The player runs a clinic floor for one 300-tick shift. Two AI staff members, Sam and Ana, walk between Registration, Consultation and Checkout and serve the patients. The player never moves them. The player can ask for help at a station, hold a staff member in place, or move a patient to the front of a queue, and the staff decide how to answer. Each staff member shows on screen where it is going and why.
 
 ![Clinic Shift during a burst: Ana walks to Registration after a help request while Sam keeps serving at Consultation and shows "Ana has it"](docs/screenshot.png)
@@ -8,7 +10,7 @@ The design document draft is [docs/design.txt](docs/design.txt). What the implem
 
 ## Install
 
-You need Python 3.9 or newer. The project was tested with Python 3.11.4 and pygame 2.6.1 on macOS.
+You need Python 3.9 or newer. The tests pass on Windows, macOS and Linux with Python 3.9 to 3.12 and pygame 2.6.1 (see Tests below).
 
 ```sh
 python3 -m venv .venv
@@ -55,7 +57,7 @@ The default shift uses seed 1, burst arrivals, the full staff policy and 3 ticks
 
 ### Reading the screen
 
-- Each staff member carries a tag: "to Consultation: queue 4", "helping: you asked", "serving P12 3/6", "short break", "holding at Checkout: you asked" or "idle: no one waiting".
+- Each staff member carries a tag: "to Consultation: queue 4", "helping: you asked", "serving P12 3/6", "short break", "holding at Checkout: you asked", "choosing next job" (it picks its next job on the next tick), "waiting: Ana has them" (the teammate has claimed every waiting patient) or "idle: no one waiting".
 - A colored line runs from a walking staff member to its destination desk. A small flag on that desk means the staff member has posted a claim there.
 - When a staff member drops or switches a plan, a yellow line under its tag names the reason for 10 ticks, for example "switched: help at Checkout" or "dropped Registration: Ana took it".
 - When you ask for help and the other staff member takes it, the one that stays shows a green acknowledgment such as "Sam has it".
@@ -85,7 +87,9 @@ It tries 72 weight sets on the 100 training seeds (0 to 99) and writes `results/
 python -m pytest
 ```
 
-The 31 tests cover arrival generation, service timing (3, 6 and 2 ticks), recovery, desk occupancy, claim expiry, commitment, help requests and acknowledgments, holds, prioritizing, the scripted player, determinism, the evaluation output and a headless render. All 31 pass on the tested setup.
+The 34 tests cover arrival generation, service timing (3, 6 and 2 ticks), recovery, desk occupancy, claim expiry, commitment, help requests and acknowledgments, holds, prioritizing, the staff tags, the scripted player, determinism, the evaluation output and a headless render.
+
+GitHub Actions runs them on every push on Windows, macOS and Linux with Python 3.9, 3.10, 3.11 and 3.12. All 34 pass in all 12 combinations. The Linux run for Python 3.9 uses Ubuntu 24.04, because the current Ubuntu image no longer offers 3.9. The Linux run for Python 3.11 also re-runs `python evaluate.py` and fails if `results/results.md` changes.
 
 ## Architecture
 
@@ -154,11 +158,11 @@ What the numbers show:
 - The clinic is busy by design. Even the best policy finishes only about 24 of the 32 to 38 patients who arrive in a shift, and mean waits run 40 to 60 ticks.
 - Help request counts differ between policies because the scripted player reacts to the queues each policy produces. Compare response delays, not request counts.
 
-The classmate playtest and the 1 to 5 rating planned in the draft have not been collected. See docs/final-design-notes.md.
+The classmate playtest and the 1 to 5 rating planned in the draft have not been collected. In their place, Claude played two pilot shifts as the player and compared each reading of the screen with the internal state. That is an AI pilot, not evidence from human players. It found one misleading tag, which has since been fixed. See [docs/ai-pilot.md](docs/ai-pilot.md).
 
 ## Reflection
 
-The design draft set one test above the others. A player watching the floor should be able to say why a staff member changed jobs, and if the player has to guess, the agents have failed even when the waiting times look good. This project has not yet passed or failed that test. The classmate playtest was not run, so the intent tags, reason lines and acknowledgments are on screen but have not been tried by other players. The evaluation measures how the staff behave, not whether a person can read them. With more time, the playtest would come before any further work on the policy.
+The design draft set one test above the others. A player watching the floor should be able to say why a staff member changed jobs, and if the player has to guess, the agents have failed even when the waiting times look good. No human player has taken that test yet. The classmate playtest was not run, so the intent tags, reason lines and acknowledgments are on screen but have not been tried by other players. The evaluation measures how the staff behave, not whether a person can read them. A pilot played by Claude showed what that gap can hide. The tag "idle: no one waiting" appeared next to waiting patients on 16 percent of staff-ticks, and no number in the evaluation flagged it. The tag is fixed now (docs/ai-pilot.md). With more time, the playtest would come before any further work on the policy.
 
 The evaluation did answer the two coordination questions from the draft. Claims stop both staff from running to the same patient: the no-claims ablation started 9.6 duplicate trips per steady shift and the full policy none. Their effect on waiting time was small and uneven, though, with the full policy ahead on only 15 of 20 steady seeds and 13 of 20 burst seeds. What claims mostly buy is fewer wasted walks and about a third as many plan changes, which helps readability more than throughput. The draft also listed the 5-tick commitment as a possible cost to waiting time. It was not one. Mean wait was 42.6 ticks with it and 43.4 without in steady mode, and taking it away raised plan changes from 3.4 to 9.6 per shift. Here, stable behavior came almost free.
 
@@ -170,4 +174,8 @@ Using an AI coding assistant put most of the weight on the design document. Wher
 
 ## AI-use disclosure
 
-The code, tests, evaluation and tuning scripts, and the documentation in this repository (README.md, docs/final-design-notes.md and docs/demo-script.md) were written by Claude (Anthropic), used as a coding assistant, from the design document draft in docs/design.txt. Claude also made the implementation choices listed in docs/final-design-notes.md, ran the tuning and evaluation scripts, and copied their output into the documents without changes. The design document draft was itself drafted with Claude, as its own disclosure states.
+The code, tests, evaluation and tuning scripts, and the documentation in this repository (README.md, docs/final-design-notes.md and docs/demo-script.md) were written by Claude (Anthropic), used as a coding assistant, from the design document draft in docs/design.txt. Claude also made the implementation choices listed in docs/final-design-notes.md, ran the tuning and evaluation scripts, and copied their output into the documents without changes. The design document draft was itself drafted with Claude, as its own disclosure states. Claude also added the GitHub Actions workflow and played the AI pilot in docs/ai-pilot.md.
+
+The output was checked in four ways. The 34 tests run on GitHub Actions on Windows, macOS and Linux with Python 3.9 to 3.12. The evaluation was re-run from a clean copy of the repository in a new Python environment and reproduced `results/results.md` exactly. Every number in the documents was compared with the files in `results/`. The pilot compared each reading of the screen with the saved internal state. Setting up the CI runs turned up one portability bug, now fixed: on Windows, `evaluate.py` wrote `results.md` in the system's default encoding, so a rerun there would not have matched the committed file.
+
+What I learned from working this way is in the Reflection section above.

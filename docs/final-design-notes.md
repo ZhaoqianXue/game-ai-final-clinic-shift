@@ -29,7 +29,7 @@ These notes compare the implementation with the design document draft of Decembe
 ## Cut or not done
 
 - **Course platform integration.** The game ships as a standalone Python package, the fallback the draft named.
-- **Player-experience rating.** The classmate playtest, the 1 to 5 question and the notes on moments of confusion have not been run as of December 9. If they are not collected before submission, the final design document should say so.
+- **Player-experience rating.** The classmate playtest, the 1 to 5 question and the notes on moments of confusion have not been run as of December 9. If they are not collected before submission, the final design document should say so. Update, December 10: the classmate playtest was still not run. An AI pilot played by Claude ran in its place and found one misleading tag, which was then fixed. See [ai-pilot.md](ai-pilot.md).
 - Nothing on the draft's cut list was cut. The keyboard version, the renderer tags, burst mode and the no-claims ablation are all in.
 
 ## Evaluation results
