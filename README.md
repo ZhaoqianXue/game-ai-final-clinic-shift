@@ -6,7 +6,7 @@ Clinic Shift is a small care-coordination game made for the GAME 426/526 (Game A
 
 ![Clinic Shift during a burst: Ana walks to Registration after a help request while Sam keeps serving at Consultation and shows "Ana has it"](docs/screenshot.png)
 
-The design document draft is [docs/design.txt](docs/design.txt). What the implementation changed relative to the draft is listed in [docs/final-design-notes.md](docs/final-design-notes.md). A shot list for the demo video is in [docs/demo-script.md](docs/demo-script.md).
+The final design document is [docs/final-design-document.pdf](docs/final-design-document.pdf), and the draft it grew from is [docs/design.txt](docs/design.txt). What the implementation changed relative to the draft is listed in [docs/final-design-notes.md](docs/final-design-notes.md). A shot list for the demo video is in [docs/demo-script.md](docs/demo-script.md).
 
 ## Install
 
