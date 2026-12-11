@@ -549,7 +549,14 @@ class Simulation:
             return f"to {name}: queue {len(self.waiting(st))}"
         if self.is_held(s):
             return f"holding at {config.STATIONS[s.hold_station]}: you asked"
-        return "idle: no one waiting"
+        # Choosing: the staff member picks its next job when it next acts.
+        servable = [(st, p.pid) for st in range(N_STATIONS) for p in self.waiting(st)]
+        if not servable:
+            return "idle: no one waiting"
+        if all(pid in self.teammate_claimed_pids(s, st) for st, pid in servable):
+            mate = next(self.staff[sid] for sid in self.claims if sid != s.sid)
+            return f"waiting: {mate.name} has them"
+        return "choosing next job"
 
     def reason_line(self, s):
         return s.reason_text if self.tick < s.reason_until else ""

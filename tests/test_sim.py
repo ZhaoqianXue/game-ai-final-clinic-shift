@@ -280,6 +280,38 @@ def test_hold_keeps_staff_at_its_station():
     assert sim.staff[0].pos != DESKS[REG][0]
 
 
+def test_choosing_tag_says_idle_only_when_no_one_can_be_served():
+    sim = make_sim()
+    add_patient(sim, CONS, enter_tick=5)  # queued, but not servable before tick 5
+    sim.step()
+    for s in sim.staff:
+        assert s.state == CHOOSING
+        assert sim.intent_tag(s) == "idle: no one waiting"
+
+
+def test_choosing_tag_names_the_teammate_holding_every_claim():
+    sim = make_sim("full", staff_start=((6, 3), (9, 3)))
+    add_patient(sim, CONS)
+    sim.step()
+    taker = sim.heading_to(CONS)[0]
+    other = sim.staff[1 - taker.sid]
+    assert other.state == CHOOSING
+    assert sim.intent_tag(other) == f"waiting: {taker.name} has them"
+
+
+def test_choosing_tag_right_after_service_with_patients_waiting():
+    sim = make_sim(staff_start=(DESKS[CHECK][0], DESKS[REG][0]))
+    sim.toggle_hold(1)  # Ana stays at Registration
+    add_patient(sim, CHECK)
+    b = add_patient(sim, CHECK)
+    sim.step()
+    sim.step()  # Sam finishes the first checkout and chooses on the next tick
+    assert sim.staff[0].state == CHOOSING
+    assert sim.intent_tag(sim.staff[0]) == "choosing next job"
+    sim.step()
+    assert sim.staff[0].patient is b
+
+
 def test_prioritize_moves_patient_to_front():
     sim = make_sim()
     a, b, c = (add_patient(sim, CONS) for _ in range(3))
